@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 
 import "./DeckButtons.css";
 
@@ -13,6 +14,8 @@ type DeckButtonsProps = {
   fontSize?: number;
   shell?: boolean;
   padding?: number;
+  wrap?: boolean;
+  maxWidth?: number | string | null;
   onChange?: ( value: Record<string, boolean> ) => void;
 };
 
@@ -24,6 +27,8 @@ export function DeckButtons({
       fontSize = 14,
       shell = true,
       padding = 12,
+      wrap = false,
+      maxWidth = null,
       onChange,
     }: DeckButtonsProps) {
 
@@ -51,10 +56,17 @@ export function DeckButtons({
     onChange?.(nextState);
   }
 
+  const responsive = orientation === "horizontal" && wrap;
+  const constrained = maxWidth != null;
+  const shellStyle = {
+    ...(shell ? { "--deck-padding": `${padding}px` } : {}),
+    ...(constrained ? { "--deck-max-width": typeof maxWidth === "number" ? `${maxWidth}px` : maxWidth } : {}),
+  } as CSSProperties;
+
   return (
     <div
-      className={ shell ? "deck-buttons-shell" : "deck-buttons-shell-none" }
-      style={ shell ? { padding: `${padding}px` } : undefined } >
+      className={`${shell ? "deck-buttons-shell" : "deck-buttons-shell-none"}${responsive ? " deck-buttons-wrap" : ""}${constrained ? " deck-buttons-constrained" : ""}`}
+      style={shellStyle} >
 
       <div className={`deck-buttons-row ${orientation}`}>
 
@@ -73,7 +85,7 @@ export function DeckButtons({
 
               <div className="deck-button-inner">
 
-                <div className="deck-button-label" style={{ fontSize: `${fontSize}px` }}> {label} </div>
+                <div className="deck-button-label" style={{ "--deck-font-size": `${fontSize}px` } as CSSProperties}> {label} </div>
 
               </div>
 

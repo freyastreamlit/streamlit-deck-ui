@@ -120,6 +120,8 @@ def deck_buttons(
     shell: bool = True,
     padding: int = 12,
     key: Optional[str] = None,
+    wrap: bool = False,
+    maxWidth: int | str | None = None,
 ):
     """
     Deck UI toggle button group.
@@ -152,6 +154,10 @@ def deck_buttons(
     orientation: "horizontal" or "vertical"
 
     fontSize: Button label font size.
+
+    wrap: Allow horizontal buttons to wrap onto multiple rows.
+
+    maxWidth: Maximum group width (pixels or CSS width string).
 
     key: Standard Streamlit component key.
 
@@ -201,6 +207,8 @@ def deck_buttons(
         fontSize=fontSize,
         shell=shell,
         padding=padding,
+        wrap=wrap,
+        maxWidth=maxWidth,
         key=raw_key,
         default=synced_value,
     )
