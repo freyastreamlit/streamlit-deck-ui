@@ -120,7 +120,7 @@ def deck_buttons(
     shell: bool = True,
     padding: int = 12,
     key: Optional[str] = None,
-    wrap: bool = False,
+    wrap: bool = True,
     maxWidth: int | str | None = None,
 ):
     """

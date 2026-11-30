@@ -58,7 +58,7 @@ function DeckSliderBridge({ args }: { args: Args }) {
 }
 
 function DeckButtonsBridge({ args }: { args: Args }) {
-  return <DeckButtons labels={args.labels ?? []} value={args.value ?? {}} mode={args.mode ?? "checkbox"} orientation={args.orientation ?? "horizontal"} fontSize={args.fontSize ?? 14} shell={args.shell ?? true} padding={args.padding ?? 12} wrap={args.wrap ?? false} maxWidth={args.maxWidth ?? undefined} onChange={v => Streamlit.setComponentValue(v)} />;
+  return <DeckButtons labels={args.labels ?? []} value={args.value ?? {}} mode={args.mode ?? "checkbox"} orientation={args.orientation ?? "horizontal"} fontSize={args.fontSize ?? 14} shell={args.shell ?? true} padding={args.padding ?? 12} wrap={args.wrap ?? true} maxWidth={args.maxWidth ?? undefined} onChange={v => Streamlit.setComponentValue(v)} />;
 }
 
 function DeckSelectboxBridge({ args }: { args: Args }) {

@@ -27,7 +27,7 @@ export function DeckButtons({
       fontSize = 14,
       shell = true,
       padding = 12,
-      wrap = false,
+      wrap = true,
       maxWidth = null,
       onChange,
     }: DeckButtonsProps) {
